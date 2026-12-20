@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background:#f4f4f4;
+            padding:20px;
+        }
+
+        .container{
+            width:80%;
+            margin:auto;
+        }
+
+        .card{
+            background:white;
+            padding:15px;
+            margin-bottom:15px;
+            border-radius:5px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th,td{
+            border:1px solid #ddd;
+            padding:10px;
+            text-align:center;
+        }
+
+        th{
+            background:#007bff;
+            color:white;
+        }
+
+        a{
+            text-decoration:none;
+        }
+
+        .btn{
+            background:green;
+            color:white;
+            padding:10px 15px;
+            border-radius:5px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Expense Tracker</h1>
+
+    <div class="card">
+        <h3>Total Income : ₹ {{income}}</h3>
+        <h3>Total Expense : ₹ {{expense}}</h3>
+        <h3>Balance : ₹ {{balance}}</h3>
+    </div>
+
+    <a href="{% url 'add' %}" class="btn">Add Transaction</a>
+
+    <br><br>
+
+    <form action="{% url 'filter' %}">
+
+        <select name="category">
+
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Shopping</option>
+            <option>Bills</option>
+            <option>Salary</option>
+
+        </select>
+
+        <button>Filter</button>
+
+    </form>
+
+    <br>
+
+    <table>
+
+        <tr>
+            <th>Date</th>
+            <th>Type</th>
+            <th>Category</th>
+            <th>Amount</th>
+            <th>Delete</th>
+        </tr>
+        {% for t in transactions %}
+        <tr>
+            <td>{{t.date}}</td>
+            <td>{{t.transaction_type}}</td>
+            <td>{{t.category}}</td>
+            <td>{{t.amount}}</td>
+            <td><a href="{% url 'delete' t.id %}">Delete</a></td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

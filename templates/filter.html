@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Filtered Data</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f4f4f4;
+    padding:20px;
+}
+
+table{
+    width:80%;
+    margin:auto;
+    border-collapse:collapse;
+    background:white;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:center;
+}
+
+th{
+    background:#007bff;
+    color:white;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2 align="center">Filtered Transactions</h2>
+
+<table>
+
+<tr>
+    <th>Date</th>
+    <th>Type</th>
+    <th>Category</th>
+    <th>Amount</th>
+</tr>
+   {% for i in transactions %}
+   <tr>
+ 
+         <td> {{i.date }} </td>
+         <td> {{i.transaction_type }} </td>
+         <td> {{i.category}} </td>
+         <td> {{ i.amount}} </td>
+    </tr>
+    {% endfor %}
+</tr>
+
+
+</table>
+
+<br>
+
+<center>
+<a href="{% url 'home' %}">Home Page</a>
+</center>
+
+</body>
+</html>

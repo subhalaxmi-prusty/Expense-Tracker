@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Transaction</title>
+
+    <style>
+
+        body{
+            font-family:Arial;
+            background:#f4f4f4;
+        }
+
+        .box{
+            width:400px;
+            margin:50px auto;
+            background:white;
+            padding:20px;
+            border-radius:5px;
+        }
+
+        input,select{
+            width:100%;
+            padding:8px;
+            margin-top:5px;
+            margin-bottom:10px;
+        }
+
+        button{
+            background:green;
+            color:white;
+            border:none;
+            padding:10px;
+            width:100%;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="box">
+
+    <h2>Add Transaction</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <label>Type</label>
+
+        <select name="type">
+            <option>Income</option>
+            <option>Expense</option>
+        </select>
+
+        <label>Category</label>
+
+        <select name="category">
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Shopping</option>
+            <option>Bills</option>
+            <option>Salary</option>
+        </select>
+
+        <label>Amount</label>
+
+        <input type="number"
+               name="amount">
+
+        <label>Date</label>
+
+        <input type="date"
+               name="date">
+
+        <button type="submit">
+            Save Transaction
+        </button>
+
+    </form>
+
+    <br>
+
+    <a href="{% url 'home' %}">Back</a>
+
+</div>
+
+</body>
+</html>
